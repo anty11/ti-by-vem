@@ -25,6 +25,7 @@ export type Database = {
           redeemed_by: string | null
           tier: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           thread_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -92,6 +94,7 @@ export type Database = {
           user_id: string
           user_message_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -126,6 +129,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -169,6 +173,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           budget?: string | null
           created_at?: string
@@ -206,6 +211,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

@@ -133,3 +133,5 @@
 - [x] Japan Last words: rewrite the opening around slowing down, Japanese habits and the trip verdict
 
 - [x] Winter Dolomites day 1: Bratislava start, Hafenstadt breakfast, Velden lake walk, Hotel Serena, Cortina evening and El Camineto dinner, airport and winter-driving guidance, paid day picker and map.
+
+- [x] Winter Dolomites day 2: Cinque Torri winter circuit, snow checks, mountain lunch, Passo Giau sunset, Zuma dinner, map and paid day navigation.

@@ -42,9 +42,11 @@ import { DolomitesWinterDayFiveGuide } from "@/components/site/DolomitesWinterDa
 import { DolomitesWinterDaySixGuide } from "@/components/site/DolomitesWinterDaySixGuide";
 import { DolomitesWinterDaySevenGuide } from "@/components/site/DolomitesWinterDaySevenGuide";
 import { DolomitesWinterDayEightGuide } from "@/components/site/DolomitesWinterDayEightGuide";
+import { DolomitesWinterReservationOverview } from "@/components/site/DolomitesWinterReservationOverview";
+import { DolomitesWinterLastWords } from "@/components/site/DolomitesWinterLastWords";
 import { DolomitesWinterDayTwoGuide } from "@/components/site/DolomitesWinterDayTwoGuide";
 import { DolomitesWinterDayOneGuide } from "@/components/site/DolomitesWinterDayOneGuide";
-import { dolomitesWinterGuideDays } from "@/lib/dolomites-winter-guide";
+import { dolomitesWinterGuideDays, dolomitesWinterGuideChapters } from "@/lib/dolomites-winter-guide";
 import { JapanDayOneGuide } from "@/components/site/JapanDayOneGuide";
 import { JapanDayTwoGuide } from "@/components/site/JapanDayTwoGuide";
 import { JapanDayThreeGuide } from "@/components/site/JapanDayThreeGuide";
@@ -84,8 +86,8 @@ export function TripRoomPage({ itinerary, lang }: { itinerary: Itinerary; lang: 
   const isWinterGuide = itinerary.slug === "dolomites-winter" && view === "read";
   const hasDetailedGuide = isFranceGuide || isOktoberfestGuide || isJapanGuide || isWinterGuide;
   const availableDays = isWinterGuide ? dolomitesWinterGuideDays : isFranceGuide ? [1, 2, 3, 4, 5, 6, 7] : isJapanGuide ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] : [1, 2, 3, 4, 5, 6, 7, 8];
-  const reservationChapter = availableDays.length + 1;
-  const lastWordsChapter = reservationChapter + 1;
+  const reservationChapter = isWinterGuide ? dolomitesWinterGuideChapters.reservations : availableDays.length + 1;
+  const lastWordsChapter = isWinterGuide ? dolomitesWinterGuideChapters.lastWords : reservationChapter + 1;
   const selectGuideDay = (day: number) => {
     setGuideDay(day);
     requestAnimationFrame(() => {
@@ -190,12 +192,12 @@ export function TripRoomPage({ itinerary, lang }: { itinerary: Itinerary; lang: 
                 {[{ id: -1, label: "Trip agent" }, { id: -3, label: "Budget check" }].map(({ id, label }) => (
                   <Button key={id} className="shrink-0" data-guide-day={id} variant={guideDay === id ? "default" : "outline"} aria-pressed={guideDay === id} onClick={() => selectGuideDay(id)}>{label}</Button>
                 ))}
-                {!isWinterGuide ? <Button className="shrink-0" data-guide-day={reservationChapter} variant={guideDay === reservationChapter ? "default" : "outline"} aria-pressed={guideDay === reservationChapter} onClick={() => selectGuideDay(reservationChapter)}>
+                <Button className="shrink-0" data-guide-day={reservationChapter} variant={guideDay === reservationChapter ? "default" : "outline"} aria-pressed={guideDay === reservationChapter} onClick={() => selectGuideDay(reservationChapter)}>
                   {lang === "sk" ? "Rezervácie" : "Reservations"}
-                </Button> : null}
-                {!isWinterGuide ? <Button className="shrink-0" data-guide-day={lastWordsChapter} variant={guideDay === lastWordsChapter ? "default" : "outline"} aria-pressed={guideDay === lastWordsChapter} onClick={() => selectGuideDay(lastWordsChapter)}>
+                </Button>
+                <Button className="shrink-0" data-guide-day={lastWordsChapter} variant={guideDay === lastWordsChapter ? "default" : "outline"} aria-pressed={guideDay === lastWordsChapter} onClick={() => selectGuideDay(lastWordsChapter)}>
                   {lang === "sk" ? "Posledné slová" : "Last words"}
-                </Button> : null}
+                </Button>
               </div>
             </nav>
           ) : null}
@@ -279,9 +281,12 @@ export function TripRoomPage({ itinerary, lang }: { itinerary: Itinerary; lang: 
             </div>
           </> : null}
 
-          {isWinterGuide && availableDays.includes(guideDay) ? <>
-            {guideDay === 1 ? <DolomitesWinterDayOneGuide /> : guideDay === 2 ? <DolomitesWinterDayTwoGuide /> : guideDay === 3 ? <DolomitesWinterDayThreeGuide /> : guideDay === 4 ? <DolomitesWinterDayFourGuide /> : guideDay === 5 ? <DolomitesWinterDayFiveGuide /> : guideDay === 6 ? <DolomitesWinterDaySixGuide /> : guideDay === 7 ? <DolomitesWinterDaySevenGuide /> : <DolomitesWinterDayEightGuide />}
-            <div aria-label="Continue itinerary" className="mt-8 flex items-center justify-between gap-3 border-t border-border py-6"><Button variant="outline" onClick={() => selectGuideDay(guideDay - 1)}><ArrowLeft />{guideDay === 1 ? (lang === "sk" ? "Úvod" : "Overview") : (lang === "sk" ? "Predchádzajúci deň" : "Previous day")}</Button>{availableDays.includes(guideDay + 1) ? <Button onClick={() => selectGuideDay(guideDay + 1)}>{lang === "sk" ? "Ďalší deň" : "Next day"} · {guideDay + 1}<ArrowRight /></Button> : null}</div>
+          {isWinterGuide && (availableDays.includes(guideDay) || guideDay === reservationChapter || guideDay === lastWordsChapter) ? <>
+            {guideDay === 1 ? <DolomitesWinterDayOneGuide /> : guideDay === 2 ? <DolomitesWinterDayTwoGuide /> : guideDay === 3 ? <DolomitesWinterDayThreeGuide /> : guideDay === 4 ? <DolomitesWinterDayFourGuide /> : guideDay === 5 ? <DolomitesWinterDayFiveGuide /> : guideDay === 6 ? <DolomitesWinterDaySixGuide /> : guideDay === 7 ? <DolomitesWinterDaySevenGuide /> : guideDay === 8 ? <DolomitesWinterDayEightGuide /> : guideDay === reservationChapter ? <DolomitesWinterReservationOverview /> : <DolomitesWinterLastWords />}
+            <div aria-label="Continue itinerary" className="mt-8 flex items-center justify-between gap-3 border-t border-border py-6">
+              <Button variant="outline" onClick={() => selectGuideDay(guideDay - 1)}><ArrowLeft />{guideDay === 1 ? (lang === "sk" ? "Úvod" : "Overview") : guideDay === lastWordsChapter ? (lang === "sk" ? "Rezervácie" : "Reservations") : guideDay === reservationChapter ? `${lang === "sk" ? "Deň" : "Day"} ${availableDays.length}` : (lang === "sk" ? "Predchádzajúci deň" : "Previous day")}</Button>
+              {guideDay < lastWordsChapter ? <Button onClick={() => selectGuideDay(guideDay + 1)}>{guideDay === reservationChapter ? (lang === "sk" ? "Posledné slová" : "Last words") : guideDay === availableDays.length ? (lang === "sk" ? "Rezervácie" : "Reservations") : `${lang === "sk" ? "Ďalší deň" : "Next day"} · ${guideDay + 1}`}<ArrowRight /></Button> : null}
+            </div>
           </> : null}
 
           <div className="mt-8" hidden={hasDetailedGuide && guideDay !== -3}>

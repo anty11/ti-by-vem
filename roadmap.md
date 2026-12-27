@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Winter Dolomites Reservations and Last words: shared daily booking values, hotel and dinner links, weather-dependent activities and personal closing note. All 24 winter tests pass, paid day 8 → Reservations → Last words navigation and desktop/mobile layout verified without errors.
+
 - [x] Winter Dolomites day 8: MIRAMONTI breakfast, Merano and Bolzano walking/shopping, route-dependent journey home, optional overnight stop, map and final checklist. All 23 winter tests pass, paid day 7/8 navigation, loaded map and desktop/mobile layout verified without errors.
 
 - [x] Replace Kyoto and Nara in Japan day 4's alternatives with two different day trips, keeping Himeji, because the travellers visit Kyoto and Nara later in their own itinerary. Redraw the map inset to match. Day four now offers Himeji, Koya-san and Arima Onsen with Nankai, Hankyu bus and bath prices per person, the inset shows Himeji, Arima and Koya-san around Osaka, and the guide explains why Kyoto and Nara are left out. Fifteen Japan tests pass and the unlocked day renders on desktop and 390px without overflow or page errors.

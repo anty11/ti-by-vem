@@ -33,4 +33,4 @@
 - Keep each Japan day from day six onward in its own japan-day-<n>-plan module with concrete tests for dated fares, tickets, booking rules and charges, so recorded impressions and missed plans stay separate from changeable facts.
 - Keep Japan Reservations and Last words as paid chapters after the final day, reading prices and booking windows from the day plan modules and allowances from japan-budget, so figures never diverge.
 
-- Keep winter Dolomites paid days in dedicated guide components with completed days listed in dolomites-winter-guide, so unfinished daily guides and chapters remain inaccessible in the trip-room picker.
+- Keep winter Dolomites paid days and completed Reservations/Last words chapters in dedicated components, with their selection IDs in dolomites-winter-guide and booking values reused from daily plan modules, so public previews stay separate and figures do not diverge.

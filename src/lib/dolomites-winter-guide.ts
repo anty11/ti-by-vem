@@ -1,0 +1,2 @@
+/** Only finished paid daily guides may appear in the trip-room picker. */
+export const dolomitesWinterGuideDays = [1];

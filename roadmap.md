@@ -131,3 +131,5 @@
 - [x] Remove the Kamakura postcard line from Japan Last words
 - [x] Japan Last words: add the ring and perfume workshops to the book-early advice
 - [x] Japan Last words: rewrite the opening around slowing down, Japanese habits and the trip verdict
+
+- [x] Winter Dolomites day 1: Bratislava start, Hafenstadt breakfast, Velden lake walk, Hotel Serena, Cortina evening and El Camineto dinner, airport and winter-driving guidance, paid day picker and map.

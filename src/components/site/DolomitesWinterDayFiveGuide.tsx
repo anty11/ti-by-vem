@@ -1,0 +1,67 @@
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import map from "@/assets/dolomites-winter-day5-map.png.asset.json";
+import { winterDayFivePlan as plan } from "@/lib/dolomites-winter-day-five-plan";
+import { winterDayThreePlan } from "@/lib/dolomites-winter-day-three-plan";
+
+const maps = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+const drive = (origin: string, destination: string) => `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+function LinkOut({ href, children }: { href: string; children: React.ReactNode }) { return <Button asChild variant="outline" size="sm" className="h-auto min-h-9 max-w-full whitespace-normal text-left"><a href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight className="shrink-0" /></a></Button>; }
+function Links({ children }: { children: React.ReactNode }) { return <div className="mt-3 flex flex-wrap gap-2">{children}</div>; }
+function Stop({ title, children }: { title: string; children: React.ReactNode }) { return <div className="border-b border-border py-8"><h3 className="font-display text-3xl text-ink">{title}</h3><div className="mt-4 space-y-4 text-sm leading-relaxed text-soft">{children}</div></div>; }
+
+export function DolomitesWinterDayFiveGuide() {
+  return <section aria-label="Winter Dolomites day 5 detailed guide" className="mt-8 text-ink">
+    <header className="rounded-lg bg-ink px-6 py-10 text-onink sm:px-10"><p className="text-xs font-semibold uppercase tracking-widest">Your guide · Day 05 · Alpe di Siusi</p><h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Wide slopes. A whole day to ski.</h2><p className="mt-4 max-w-xl text-sm leading-relaxed">No extra stops today. Just Seiser Alm Bahn, beautiful mountain scenery and a whole day on the spacious pistes of Alpe di Siusi. We absolutely loved it.</p></header>
+    <Stop title="Your day at a glance">
+      <p>We dedicated this entire day to skiing at Alpe di Siusi / Seiser Alm. The pistes were fantastic and spacious, with plenty of choice. It was a beautiful day, and we genuinely recommend making room for it in your trip.</p>
+      <p>The plan below is a suggested schedule from your Tires base, not our recorded departure, lunch or return times. Keep the day simple and adapt it to the weather, your ability and the open lifts.</p>
+      <ol className="divide-y divide-border">{[
+        ["07:30–08:15", "Breakfast & equipment", "Suggested hotel breakfast, then collect skis, boots, helmets and your pass."],
+        ["Morning", "Tires → Seiser Alm Bahn", "Allow roughly 35–50 minutes driving to the Siusi valley station, plus parking and any rental queue."],
+        ["On the mountain", "Alpe di Siusi / Seiser Alm", "The gondola takes about 15 minutes. Start on suitable easy open pistes and enjoy a full ski day."],
+        ["Midday", "A mountain lunch break", "Choose an open hut on your actual ski route and allow time to warm up."],
+        ["Afternoon", "Last runs & the same gondola down", "Return to the Compatsch gondola station before the relevant connecting lifts close."],
+        ["Evening", "Suggested return to Hotel Paradies", "Drive back to Tires, dry your equipment and enjoy your booked half-board dinner."],
+      ].map(([time, title, note]) => <li key={title} className="grid gap-2 py-4 sm:grid-cols-[11rem_1fr]"><strong className="text-terracotta">{time}</strong><div><h4 className="font-semibold text-ink">{title}</h4><p className="mt-1">{note}</p></div></li>)}</ol>
+      <figure><img src={map.url} width={1536} height={1024} loading="lazy" alt="Day five illustrated schematic from Hotel Paradies in Tires to the Seis valley station and Seiser Alm Bahn up to Alpe di Siusi" className="h-auto w-full rounded-lg" /><figcaption className="mt-2 text-xs">Illustrated access schematic, not a road or piste map. Terrain and elevations are decorative, not navigation data. Use the official piste map and navigation links below.</figcaption></figure>
+    </Stop>
+    <Stop title="01 · An easy start, with everything ready">
+      <p>Have breakfast before leaving and check the day's weather, visibility, lift openings and piste conditions. Pack sun protection, goggles, warm layers, water and a snack. A bright day on a snowy plateau can mean strong sun even when the air feels cold.</p>
+      <p>If you need rental skis or a snowboard, arrange the equipment and boot fitting ahead where possible, and confirm collection and return times. Leave room in your schedule for fitting rather than expecting to step straight onto the first lift. Beginners should book a lesson and follow an instructor's choice of terrain.</p>
+      <p><strong className="text-ink">Safety:</strong> helmets are mandatory for all ages on Italian ski slopes. Valid third-party liability insurance is required and is not included automatically in the skipass. Check that your policy covers skiing or snowboarding, and consider medical and mountain-rescue cover too.</p>
+      <Links><LinkOut href={plan.slopes}>Official piste map & open runs</LinkOut><LinkOut href="https://www.dolomitisuperski.com/en/dolomiti-superski-world/news/Helmpflicht">Helmet & insurance requirements</LinkOut><LinkOut href="https://www.dolomitisuperski.com/en/support-and-help/faq">Skipass & insurance FAQ</LinkOut></Links>
+    </Stop>
+    <Stop title="02 · Seiser Alm Bahn, not the plateau road">
+      <p>Use <strong className="text-ink">Seiser Alm Bahn in Seis am Schlern / Siusi allo Sciliar</strong> for today's mountain access. Navigate to the valley station at <strong className="text-ink">{plan.gondola.baseAddress}</strong>, not directly to Compatsch. The drive from Hotel Paradies is a suggested 35–50 minutes, with extra margin for winter conditions.</p>
+      <p><strong className="text-ink">Parking:</strong> the tourism office lists a large free outdoor car park at the gondola base, with paid parking garages as alternatives. Follow current signs and availability. Leave the car there all day, walk to the station with your equipment and return to the same base afterwards. These are recommended parking arrangements, not a claim about our exact parking space.</p>
+      <Links><LinkOut href={drive("Hotel Paradies Via San Giorgio 30 Tires", "Seiser Alm Bahn Schlernstraße 39 Seis am Schlern")}>Hotel Paradies → Seiser Alm Bahn</LinkOut><LinkOut href={maps("Seiser Alm Bahn Parkplatz Schlernstraße 39 Seis")}>Valley station · parking</LinkOut><LinkOut href="https://www.seiseralm.it/en/info-service/mobility/parking.html">Official parking information</LinkOut></Links>
+      <p>The plateau is a protected landscape. Its access road is normally closed to private vehicles from <strong className="text-ink">{plan.plateauPrivateRoadClosure.join("–")}</strong>. A parking reservation higher up does not remove those restrictions. For this day's plan, keep the car in Siusi and take the gondola rather than trying to drive up.</p>
+      <Links><LinkOut href="https://www.seiseralm.it/en/info-service/mobility/access-to-seiser-alm.html">Plateau · official vehicle restrictions</LinkOut></Links>
+      <p><strong className="text-ink">Pass and ascent:</strong> the gondola ride takes about {plan.gondola.rideMinutes} minutes, and ascent and descent are included in the Seiser Alm/Gröden and Dolomiti Superski ski passes. Choose a valid pass for the area and day you want to ski. A simple sightseeing return ticket is not a full ski pass. Compare current per-person tariffs before buying, and check any already purchased multi-day pass instead of paying twice.</p>
+      <p>The published 2026/27 winter gondola hours are <strong className="text-ink">{plan.gondola.winterHours2026_27.join("–")}</strong>. Individual chairlifts and pistes have their own earlier closing times, and weather can affect operation. Check them on the day rather than using the gondola's final descent time as permission to keep skiing everywhere.</p>
+      <Links><LinkOut href={plan.gondola.official}>Gondola · passes, hours & access</LinkOut><LinkOut href="https://www.seiseralm.it/en/active/winter/skiing.html">Seiser Alm/Gröden · ski area</LinkOut></Links>
+    </Stop>
+    <Stop title="03 · A whole day on those beautiful pistes">
+      <p>This was exactly the kind of ski day we wanted. The slopes felt wonderfully spacious, there was so much choice, and the surroundings were beautiful. After the demanding Tofana day, Alpe di Siusi gave us a different kind of mountain experience. We would absolutely recommend it.</p>
+      <p>The official ski-area description highlights sunny, wide and mostly easy pistes on the Seiser Alm plateau, while the wider Seiser Alm/Gröden area also includes more demanding terrain. Plenty of choice does not mean every run is suitable for everyone. Follow the difficulty markings and start with an easy open piste that matches your confidence.</p>
+      <p><strong className="text-ink">Suggested way to build the day:</strong> arrive at Compatsch, look at the current piste map and warm up in the nearby open easy terrain. Then expand your route gradually, checking every connection before leaving your familiar sector. Agree on a meeting point if skiing separately, and leave time for views and breaks rather than turning the day into a race around every lift.</p>
+      <p>Stay on marked open pistes, control your speed and never follow someone onto a run beyond your ability. Do not turn this into an unplanned excursion to Val Gardena or the Sellaronda. Today's focus is enjoying Alpe di Siusi and returning to the Seiser Alm Bahn upper station with plenty of margin.</p>
+      <Links><LinkOut href={plan.slopes}>Official piste map · choose your route</LinkOut><LinkOut href="https://www.seiseralm.it/en/active/winter/skiing.html">Ski area · terrain overview</LinkOut></Links>
+    </Stop>
+    <Stop title="04 · Lunch with a mountain view">
+      <p>Build in a proper lunch break at an open mountain hut on your chosen pistes. Pick somewhere that you can reach and leave safely at your level, and check the menu, kitchen hours and the route back before settling in. The official hut directory is useful for comparing today's open options.</p>
+      <p>This is a suggested pause, not a named meal from our travel record. Keep the car at the Siusi valley station throughout. Reach your chosen hut on the marked ski route, not by walking across active pistes. If you would rather stay close to the gondola, ask staff for an accessible open dining option at Compatsch.</p>
+      <Links><LinkOut href={plan.huts}>Mountain huts · official directory</LinkOut><LinkOut href={maps("Compatsch Alpe di Siusi")}>Compatsch · location</LinkOut></Links>
+      <p>Keep alcoholic drinks until all skiing and driving are finished. The driver stays alcohol-free, and coffee or hot chocolate is a lovely mountain break too. Leave enough energy for a safe afternoon rather than squeezing in one last run when you are tired.</p>
+    </Stop>
+    <Stop title="05 · Down by gondola, back to Tires">
+      <p>Plan your final runs around the closing times of the lifts that bring you back to Compatsch. Take the same Seiser Alm Bahn down to Siusi and collect the car from the valley parking. Return rental equipment within the agreed hours and change out of ski boots before driving.</p>
+      <p>For a relaxed evening, return to your Hotel Paradies base in Tires. Allow roughly 35–50 minutes driving, more if snow or traffic slows the roads, and check the live route. Use the hotel's designated covered parking as directed by reception, then leave the car there for the evening.</p>
+      <Links><LinkOut href={drive("Seiser Alm Bahn Schlernstraße 39 Seis am Schlern", "Hotel Paradies Via San Giorgio 30 Tires")}>Seiser Alm Bahn → Hotel Paradies</LinkOut><LinkOut href={maps("Hotel Paradies Via San Giorgio 30 39050 Tires al Catinaccio")}>Correct Hotel Paradies · navigation</LinkOut></Links>
+      <p>If you are staying on half board, confirm dinner admission with reception. The hotel's published information currently lists {winterDayThreePlan.hotel.dinnerAdmission.join("–")}. Treat this as a suggested evening arrangement for the day, and adapt it to your own booking.</p>
+      <Links><LinkOut href={winterDayThreePlan.hotel.official}>Hotel Paradies · official hotel</LinkOut><LinkOut href={winterDayThreePlan.hotel.booking}>Hotel Paradies · Booking.com</LinkOut><LinkOut href="https://www.paradies.it/en/staying-at-the-paradies/useful-information.html">Hotel · dinner & parking</LinkOut></Links>
+    </Stop>
+    <aside className="mt-8 rounded-lg bg-ink p-6 text-onink sm:p-8"><h3 className="font-display text-2xl">Before tomorrow</h3><ul className="mt-4 space-y-3 text-sm leading-relaxed">{["Return any rental equipment due today and check tomorrow's rental needs.", "Dry ski clothes, boots and gloves, and recharge phones and cameras.", "Check tomorrow's weather and roads before settling on your departure time.", "Confirm breakfast and any next-day reservations with reception.", "Rest after the ski day and keep the correct Tires hotel address saved."].map(item => <li key={item} className="flex gap-3"><span aria-hidden="true">□</span><span>{item}</span></li>)}</ul></aside>
+  </section>;
+}

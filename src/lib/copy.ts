@@ -259,6 +259,10 @@ const en = {
     vText: "Routes, timing and the practical details that keep an ambitious trip moving.",
     mText:
       "Collector of memories. Connecting the invisible dots on the map — the dots that only become a route once someone sees the line between them. Always with a story, and always in the right outfit.",
+    vBio:
+      "V is the ultimate travel enthusiast, always dreaming of discovering new countries, exploring every iconic landmark and planning every little detail of the perfect trip. She has a special eye for practical itineraries, hidden gems and unforgettable sunset spots. She finds magic in every moment, captures the beauty of each destination and makes sure no must-see place is ever missed.",
+    mBio:
+      "eM is the creative soul who finds magic in the smallest details and beauty in every moment. Inspired by social media and her incredible aesthetic eye, she knows how to discover unique spots, unexpected experiences and those little details most people would overlook. With her amazing photography skills, she captures the most beautiful memories and turns every trip into a collection of unforgettable moments.",
     contactTitle: "Talk to us",
     contactA: "Questions about a route, a package or the postcard? Write to ",
     contactB: ".",
@@ -606,6 +610,10 @@ const sk: Copy = {
     vText: "Trasy, načasovanie a praktické detaily, vďaka ktorým sa náročná cesta stále hýbe.",
     mText:
       "Zberačka spomienok. Spája neviditeľné body na mape — body, ktoré sa trasou stanú až vtedy, keď niekto uvidí čiaru medzi nimi. Vždy s príbehom, a vždy v tom pravom outfite.",
+    vBio:
+      "V je tá najväčšia cestovná nadšenkyňa, stále sníva o objavovaní nových krajín, o každej ikonkej pamiatke a o dokonale naplánovanom detaile ideálnej cesty. Má výnimočný cit pre praktické itineráre, skryté klenoty a nezabudnuteľné miesta na západ slnka. V každom okamihu hľadá niečo magické, zachytáva krásu každej destinácie a dbá na to, aby sa žiadna povinná zastávka nevynechala.",
+    mBio:
+      "eM je kreatívna duša, ktorá nachádza mágiu v tých najmenších detailoch a krásu v každom okamihu. Inšpiruje sa sociálnymi sieťami a má neuveriteľné estetické oko, vďaka ktorému vie objaviť unikátne miesta, nečakané zážitky aj tie drobnosti, ktoré väčšina ľudí prehliadne. Svojimi fotografickými schopnosťami zachytáva tie najkrajšie spomienky a každú cestu mení na zbierku nezabudnuteľných okamihov.",
     contactTitle: "Napíšte nám",
     contactA: "Otázky k trase, balíku alebo pohľadnici? Napíšte na ",
     contactB: ".",

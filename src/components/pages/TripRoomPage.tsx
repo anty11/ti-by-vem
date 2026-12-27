@@ -36,6 +36,7 @@ import { OktoberfestDaySevenGuide } from "@/components/site/OktoberfestDaySevenG
 import { OktoberfestDayEightGuide } from "@/components/site/OktoberfestDayEightGuide";
 import { OktoberfestReservationOverview } from "@/components/site/OktoberfestReservationOverview";
 import { OktoberfestLastWords } from "@/components/site/OktoberfestLastWords";
+import { DolomitesWinterDayThreeGuide } from "@/components/site/DolomitesWinterDayThreeGuide";
 import { DolomitesWinterDayTwoGuide } from "@/components/site/DolomitesWinterDayTwoGuide";
 import { DolomitesWinterDayOneGuide } from "@/components/site/DolomitesWinterDayOneGuide";
 import { dolomitesWinterGuideDays } from "@/lib/dolomites-winter-guide";
@@ -274,7 +275,7 @@ export function TripRoomPage({ itinerary, lang }: { itinerary: Itinerary; lang: 
           </> : null}
 
           {isWinterGuide && availableDays.includes(guideDay) ? <>
-            {guideDay === 1 ? <DolomitesWinterDayOneGuide /> : <DolomitesWinterDayTwoGuide />}
+            {guideDay === 1 ? <DolomitesWinterDayOneGuide /> : guideDay === 2 ? <DolomitesWinterDayTwoGuide /> : <DolomitesWinterDayThreeGuide />}
             <div aria-label="Continue itinerary" className="mt-8 flex items-center justify-between gap-3 border-t border-border py-6"><Button variant="outline" onClick={() => selectGuideDay(guideDay - 1)}><ArrowLeft />{guideDay === 1 ? (lang === "sk" ? "Úvod" : "Overview") : (lang === "sk" ? "Predchádzajúci deň" : "Previous day")}</Button>{availableDays.includes(guideDay + 1) ? <Button onClick={() => selectGuideDay(guideDay + 1)}>{lang === "sk" ? "Ďalší deň" : "Next day"} · {guideDay + 1}<ArrowRight /></Button> : null}</div>
           </> : null}
 

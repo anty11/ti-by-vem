@@ -137,3 +137,4 @@
 - [x] Winter Dolomites day 2: Cinque Torri winter circuit, snow checks, mountain lunch, Passo Giau sunset, Zuma dinner, map and paid day navigation.
 
 - [x] Winter Dolomites day 3: Tofana skiing, correct Paradies hotel in Tires, half-board dinner, map and navigation.
+- [x] Winter Dolomites day 4: lake skating, Rosskopf winter sledging distinct from summer coaster, parking, map and hotel dinner. Eleven winter tests pass, unlocked day 3/4 navigation and loaded map verified on desktop and mobile without errors.

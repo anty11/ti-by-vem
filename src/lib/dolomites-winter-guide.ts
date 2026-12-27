@@ -1,2 +1,2 @@
 /** Only finished paid daily guides may appear in the trip-room picker. */
-export const dolomitesWinterGuideDays = [1, 2, 3];
+export const dolomitesWinterGuideDays = [1, 2, 3, 4];

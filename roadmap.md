@@ -139,3 +139,4 @@
 - [x] Winter Dolomites day 3: Tofana skiing, correct Paradies hotel in Tires, half-board dinner, map and navigation.
 - [x] Winter Dolomites day 4: lake skating, Rosskopf winter sledging distinct from summer coaster, parking, map and hotel dinner. Eleven winter tests pass, unlocked day 3/4 navigation and loaded map verified on desktop and mobile without errors.
 - [x] Winter Dolomites day 5: full Alpe di Siusi ski day, Seiser Alm Bahn access, parking, passes and map. Fifteen winter tests pass, unlocked day 4/5 navigation and loaded artwork verified on desktop and mobile without errors.
+- [x] Winter Dolomites day 6: Nova Levante gondola, optional Carezza skiing or official winter hike, Tires walk, food and map. Nineteen winter tests pass, day 5/6 navigation and loaded map verified on desktop and mobile without errors.

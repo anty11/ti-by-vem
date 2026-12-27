@@ -256,9 +256,6 @@ const en = {
     p4:
       "And can you guess where our next trip will take us? Back to Rome, in 2026, almost exactly ten years later, returning to the very city where it all began and closing the circle right where it started.",
     signoff: "With love, V & eM",
-    vText: "Routes, timing and the practical details that keep an ambitious trip moving.",
-    mText:
-      "Collector of memories. Connecting the invisible dots on the map — the dots that only become a route once someone sees the line between them. Always with a story, and always in the right outfit.",
     vBio:
       "V is the ultimate travel enthusiast, always dreaming of discovering new countries, exploring every iconic landmark and planning every little detail of the perfect trip. She has a special eye for practical itineraries, hidden gems and unforgettable sunset spots. She finds magic in every moment, captures the beauty of each destination and makes sure no must-see place is ever missed.",
     mBio:
@@ -607,9 +604,6 @@ const sk: Copy = {
     p4:
       "A hádajte, kam nás zavedie naša ďalšia cesta? Späť do Ríma, v roku 2026, takmer presne o desať rokov neskôr, do mesta, kde sa to celé začalo, aby sme kruh uzavreli presne tam, kde vznikol.",
     signoff: "S láskou, V & eM",
-    vText: "Trasy, načasovanie a praktické detaily, vďaka ktorým sa náročná cesta stále hýbe.",
-    mText:
-      "Zberačka spomienok. Spája neviditeľné body na mape — body, ktoré sa trasou stanú až vtedy, keď niekto uvidí čiaru medzi nimi. Vždy s príbehom, a vždy v tom pravom outfite.",
     vBio:
       "V je tá najväčšia cestovná nadšenkyňa, stále sníva o objavovaní nových krajín, o každej ikonkej pamiatke a o dokonale naplánovanom detaile ideálnej cesty. Má výnimočný cit pre praktické itineráre, skryté klenoty a nezabudnuteľné miesta na západ slnka. V každom okamihu hľadá niečo magické, zachytáva krásu každej destinácie a dbá na to, aby sa žiadna povinná zastávka nevynechala.",
     mBio:

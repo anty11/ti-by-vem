@@ -9,6 +9,7 @@ export function Header() {
   const lang = langFromPathname(pathname);
   const t = copy[lang].nav;
   const other = switchPath(lang, pathname);
+  const isHome = pathname === "/" || pathname === "/sk" || pathname === "/sk/";
 
   return (
     <header className="mx-auto max-w-7xl px-5 pt-5 sm:px-6">
@@ -20,7 +21,7 @@ export function Header() {
             <span className="block text-xs text-soft">by VeM</span>
           </span>
         </Link>
-        <div className="hidden items-center gap-7 text-sm font-medium text-soft lg:flex">
+        <div className={isHome ? "home-navigation" : "hidden items-center gap-7 text-sm font-medium text-soft lg:flex"}>
           <Link to={path(lang, "itineraries")} className="uppercase transition hover:text-ink">{t.itineraries}</Link>
           <Link to={path(lang, "pricing")} className="uppercase transition hover:text-ink">{t.packages}</Link>
           <Link to={path(lang, "letters")} className="uppercase transition hover:text-ink">{t.postcard}</Link>

@@ -27,8 +27,8 @@ const images: Record<string, string> = {
   lapland,
 };
 
-export function ItineraryCard({ itinerary, lang = "en", variant = "default" }: { itinerary: Itinerary; lang?: Lang; variant?: "default" | "editorial" }) {
-  const image = images[itinerary.slug];
+export function ItineraryCard({ itinerary, lang = "en", variant = "default", cover }: { itinerary: Itinerary; lang?: Lang; variant?: "default" | "editorial"; cover?: string }) {
+  const image = cover ?? images[itinerary.slug];
   const t = copy[lang].card;
   const text = itineraryText(itinerary, lang);
   const soon = itinerary.status === "soon";
@@ -38,8 +38,22 @@ export function ItineraryCard({ itinerary, lang = "en", variant = "default" }: {
     `${t.notifySubject} — ${text.title}, ${text.country}`,
   )}`;
 
+  if (variant === "editorial") {
+    return (
+      <article className="editorial-trip">
+        <Link to={detailPath(lang)} params={{ slug: itinerary.slug }} className="editorial-trip-link">
+          <img src={image} alt={`${text.country}: ${text.title}`} width={1152} height={1440} loading="lazy" />
+          <div className="editorial-caption">
+            <h3>{text.title}</h3>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </Link>
+      </article>
+    );
+  }
+
   return (
-    <article className={variant === "editorial" ? "editorial-trip overflow-hidden relative" : "glass rounded-3xl overflow-hidden relative"}>
+    <article className="glass rounded-3xl overflow-hidden relative">
       <span
         className={`trip-status absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[11px] font-semibold shadow-sm ${
           soon ? "bg-gold text-ink" : beyond ? "bg-lilac text-ink" : "bg-sage text-ink"

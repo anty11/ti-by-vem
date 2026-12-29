@@ -6,27 +6,40 @@ import { copy } from "@/lib/copy";
 import { path, type Lang } from "@/lib/i18n";
 import founderOne from "@/assets/founder-one.jpg";
 import founderTwo from "@/assets/founder-two.jpg";
+import rivieraCover from "@/assets/riviera-terrace.png.asset.json";
+import winterCover from "@/assets/dolomites-terrace.png.asset.json";
+import japanCover from "@/assets/kyoto-evening.png.asset.json";
+import cuisine from "@/assets/regional-cuisine.png.asset.json";
+import pool from "@/assets/oktoberfest-day4-chalet.jpg";
+import village from "@/assets/france-day6-eze.jpg";
 
 export function HomePage({ lang }: { lang: Lang }) {
   const t = copy[lang].home;
+  const editorial = lang === "en" ? {
+    headline: "Some journeys", headlineEnd: "stay with you.",
+    lead: "Extraordinary places. Thoughtfully planned. Lasting memories.",
+    explore: "Explore our journeys", collection: "A considered collection.",
+    signature: "Signature journeys", details: "The details make the difference.",
+    experiences: "Exceptional experiences", pool: "Mountain hideaways", cuisine: "Regional cuisine", village: "Hidden villages",
+  } : {
+    headline: "Niektoré cesty", headlineEnd: "zostanú s vami.",
+    lead: "Výnimočné miesta. Premyslené cesty. Spomienky, ktoré zostávajú.",
+    explore: "Preskúmať naše cesty", collection: "Starostlivo vybrané cesty.",
+    signature: "Naše itineráre", details: "Na detailoch záleží.",
+    experiences: "Výnimočné zážitky", pool: "Horské útočiská", cuisine: "Miestna kuchyňa", village: "Skryté dedinky",
+  };
+  const covers: Record<string, string> = { riviera: rivieraCover.url, "dolomites-winter": winterCover.url, japan: japanCover.url };
 
   return (
     <main className="premium-home">
       <section className="home-intro mx-auto grid max-w-7xl items-center gap-10 px-6 pb-6 pt-10 lg:grid-cols-2">
         <div>
-          <span className="home-eyebrow inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-soft">
-            <span className="size-1.5 rounded-full bg-terracotta" /> {(t.badge.split("VeM")[0] ?? t.badge).trim()}
-            {" "}
-            <span className="normal-case">VeM</span>
-          </span>
           <h1 className="mt-5 font-display text-5xl leading-[1.08] text-ink lg:text-6xl">
-            {t.h1a}<span className="italic text-royal">{t.h1em1}</span>{t.h1b}<span className="italic text-terracotta">{t.h1em2}</span>{t.h1c}
+            <span>{editorial.headline}</span><span>{editorial.headlineEnd}</span>
           </h1>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-soft">{t.lead}</p>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-soft">{editorial.lead}</p>
           <div className="home-intro-actions mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link to={path(lang, "itineraries")} className="home-primary bg-royal px-6 py-3 text-sm font-medium text-onink transition hover:bg-ink">{t.ctaMap} <span aria-hidden="true">↗</span></Link>
-            <Link to={path(lang, "pricing")} className="home-text-link text-sm text-ink">{t.ctaPackages}</Link>
-            <Link to={path(lang, "letters")} className="home-text-link text-sm text-soft">{t.ctaPostcard}</Link>
+            <Link to={path(lang, "itineraries")} className="home-primary bg-royal px-6 py-3 text-sm font-medium text-onink transition hover:bg-ink">{editorial.explore}</Link>
           </div>
         </div>
         <Globe lang={lang} />
@@ -34,13 +47,20 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       <section className="home-collection mx-auto max-w-7xl px-6 py-14">
         <div className="home-section-heading mb-7 flex items-end justify-between gap-5">
-          <div><p className="text-xs font-semibold uppercase tracking-[0.25em] text-royal">{t.onMap}</p><h2 className="mt-2 font-display text-4xl text-ink">{t.onMapTitle}</h2></div>
-          <Link to={path(lang, "itineraries")} className="home-text-link shrink-0 text-sm text-ink transition hover:text-royal">{t.viewAll}</Link>
+          <h2 className="font-display text-4xl text-ink">{editorial.collection}</h2>
+          <Link to={path(lang, "itineraries")} className="home-section-label">{editorial.signature} <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="home-journey-grid">{["riviera", "dolomites-winter", "japan"].map((slug) => {
           const item = itineraries.find((trip) => trip.slug === slug);
-          return item ? <ItineraryCard key={item.slug} itinerary={item} lang={lang} variant="editorial" /> : null;
+          return item ? <ItineraryCard key={item.slug} itinerary={item} lang={lang} variant="editorial" cover={covers[item.slug] ?? rivieraCover.url} /> : null;
         })}</div>
+      </section>
+
+      <section className="home-details mx-auto max-w-7xl px-6 py-14">
+        <div className="home-section-heading"><h2 className="font-display text-4xl text-ink">{editorial.details}</h2><span className="home-section-label">{editorial.experiences}</span></div>
+        <div className="home-detail-grid">
+          {[{ src: pool, title: editorial.pool }, { src: cuisine.url, title: editorial.cuisine }, { src: village, title: editorial.village }].map((item) => <figure key={item.title}><img src={item.src} alt={item.title} width={1024} height={768} loading="lazy" /><figcaption>{item.title}</figcaption></figure>)}
+        </div>
       </section>
 
       <section className="home-packages mx-auto max-w-7xl px-6 py-14">

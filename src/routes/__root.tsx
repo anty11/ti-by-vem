@@ -131,19 +131,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isHome = pathname === "/" || pathname === "/sk" || pathname === "/sk/";
 
   return (
     <QueryClientProvider client={queryClient}>
       <div className="fixed inset-0 -z-10 bg-paper" />
       <LaunchGate>
-        <div className={isHome ? "home-shell" : undefined}>
         <Header />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
         <Footer />
-        </div>
       </LaunchGate>
     </QueryClientProvider>
   );

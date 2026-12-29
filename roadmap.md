@@ -1,8 +1,6 @@
 # Roadmap
 
-- [x] Correct the home page to match the approved mockup's composition: quiet headline, compact interactive map, asymmetric photo collection and detail imagery. Desktop, 950px and mobile views, English/Slovak, image loading, zoom, Europe reset and map/collection trip links verified.
-
-- [x] Apply the approved combined editorial/boutique design to the home page. Desktop/mobile and English/Slovak views verified, globe zoom, Europe reset, Japan selection, keyboard turning, dragging and trip links exercised. Other pages retain their existing theme.
+- [x] Restore the home page before both rejected redesigns. Original English/Slovak views, 1280px/950px/mobile layout and map zoom/reset/Japan selection verified. Further design alternatives are proposals only.
 
 - [x] Winter Dolomites Reservations and Last words: shared daily booking values, hotel and dinner links, weather-dependent activities and personal closing note. All 24 winter tests pass, paid day 8 → Reservations → Last words navigation and desktop/mobile layout verified without errors.
 

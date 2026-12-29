@@ -957,7 +957,7 @@ export function Globe({ lang = "en" }: { lang?: Lang }) {
                         if (el) accentRefs.current.set(shape.name, el);
                         else accentRefs.current.delete(shape.name);
                       }}
-                      className={`map-country map-country-available${selected ? " is-selected" : ""}`}
+                      className="map-country map-country-available"
                       style={{
                         fill: `color-mix(in oklab, ${colour} ${selected ? 46 : trips.length === 1 ? 26 : 16}%, var(--card))`,
                         stroke: `color-mix(in oklab, ${colour} ${selected ? 85 : 55}%, transparent)`,

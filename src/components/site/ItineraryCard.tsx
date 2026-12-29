@@ -27,8 +27,8 @@ const images: Record<string, string> = {
   lapland,
 };
 
-export function ItineraryCard({ itinerary, lang = "en", variant = "default", cover }: { itinerary: Itinerary; lang?: Lang; variant?: "default" | "editorial"; cover?: string }) {
-  const image = cover ?? images[itinerary.slug];
+export function ItineraryCard({ itinerary, lang = "en" }: { itinerary: Itinerary; lang?: Lang }) {
+  const image = images[itinerary.slug];
   const t = copy[lang].card;
   const text = itineraryText(itinerary, lang);
   const soon = itinerary.status === "soon";
@@ -38,24 +38,10 @@ export function ItineraryCard({ itinerary, lang = "en", variant = "default", cov
     `${t.notifySubject} — ${text.title}, ${text.country}`,
   )}`;
 
-  if (variant === "editorial") {
-    return (
-      <article className="editorial-trip">
-        <Link to={detailPath(lang)} params={{ slug: itinerary.slug }} className="editorial-trip-link">
-          <img src={image} alt={`${text.country}: ${text.title}`} width={1152} height={1440} loading="lazy" />
-          <div className="editorial-caption">
-            <h3>{text.title}</h3>
-            <span aria-hidden="true">↗</span>
-          </div>
-        </Link>
-      </article>
-    );
-  }
-
   return (
     <article className="glass rounded-3xl overflow-hidden relative">
       <span
-        className={`trip-status absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[11px] font-semibold shadow-sm ${
+        className={`absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[11px] font-semibold shadow-sm ${
           soon ? "bg-gold text-ink" : beyond ? "bg-lilac text-ink" : "bg-sage text-ink"
         }`}
       >
@@ -80,7 +66,7 @@ export function ItineraryCard({ itinerary, lang = "en", variant = "default", cov
           <span className="font-display text-3xl text-ink/60">{text.country}</span>
         </div>
       )}
-      <div className="trip-copy p-5">
+      <div className="p-5">
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold text-ink">{text.country}</span>
           <span className="glass-soft rounded-full px-2.5 py-1 text-soft">
@@ -99,7 +85,7 @@ export function ItineraryCard({ itinerary, lang = "en", variant = "default", cov
         ) : (
           <p className="mt-2 text-sm text-soft leading-relaxed">{text.blurb}</p>
         )}
-        <div className="trip-actions mt-4 flex items-center justify-between gap-3">
+        <div className="mt-4 flex items-center justify-between gap-3">
           <span className="text-sm font-semibold text-ink">
             {itinerary.budget} <span className="text-soft font-normal text-xs">{t.perPerson}</span>
           </span>

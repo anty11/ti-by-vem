@@ -27,7 +27,7 @@ const images: Record<string, string> = {
   lapland,
 };
 
-export function ItineraryCard({ itinerary, lang = "en" }: { itinerary: Itinerary; lang?: Lang }) {
+export function ItineraryCard({ itinerary, lang = "en", variant = "default" }: { itinerary: Itinerary; lang?: Lang; variant?: "default" | "editorial" }) {
   const image = images[itinerary.slug];
   const t = copy[lang].card;
   const text = itineraryText(itinerary, lang);
@@ -39,9 +39,9 @@ export function ItineraryCard({ itinerary, lang = "en" }: { itinerary: Itinerary
   )}`;
 
   return (
-    <article className="glass rounded-3xl overflow-hidden relative">
+    <article className={variant === "editorial" ? "editorial-trip overflow-hidden relative" : "glass rounded-3xl overflow-hidden relative"}>
       <span
-        className={`absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[11px] font-semibold shadow-sm ${
+        className={`trip-status absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[11px] font-semibold shadow-sm ${
           soon ? "bg-gold text-ink" : beyond ? "bg-lilac text-ink" : "bg-sage text-ink"
         }`}
       >
@@ -66,7 +66,7 @@ export function ItineraryCard({ itinerary, lang = "en" }: { itinerary: Itinerary
           <span className="font-display text-3xl text-ink/60">{text.country}</span>
         </div>
       )}
-      <div className="p-5">
+      <div className="trip-copy p-5">
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold text-ink">{text.country}</span>
           <span className="glass-soft rounded-full px-2.5 py-1 text-soft">
@@ -85,7 +85,7 @@ export function ItineraryCard({ itinerary, lang = "en" }: { itinerary: Itinerary
         ) : (
           <p className="mt-2 text-sm text-soft leading-relaxed">{text.blurb}</p>
         )}
-        <div className="mt-4 flex items-center justify-between gap-3">
+        <div className="trip-actions mt-4 flex items-center justify-between gap-3">
           <span className="text-sm font-semibold text-ink">
             {itinerary.budget} <span className="text-soft font-normal text-xs">{t.perPerson}</span>
           </span>

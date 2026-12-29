@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Apply the approved combined editorial/boutique design to the home page. Desktop/mobile and English/Slovak views verified, globe zoom, Europe reset, Japan selection, keyboard turning, dragging and trip links exercised. Other pages retain their existing theme.
+
 - [x] Winter Dolomites Reservations and Last words: shared daily booking values, hotel and dinner links, weather-dependent activities and personal closing note. All 24 winter tests pass, paid day 8 → Reservations → Last words navigation and desktop/mobile layout verified without errors.
 
 - [x] Winter Dolomites day 8: MIRAMONTI breakfast, Merano and Bolzano walking/shopping, route-dependent journey home, optional overnight stop, map and final checklist. All 23 winter tests pass, paid day 7/8 navigation, loaded map and desktop/mobile layout verified without errors.
